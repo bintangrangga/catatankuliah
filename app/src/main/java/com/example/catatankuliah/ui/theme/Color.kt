@@ -1,8 +1,8 @@
-package com.example.catatankuliah.data.ui.theme
+package com.example.catatankuliah.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Light Theme Colors (Vibrant Tech & Indigo Palette)
+// Light Theme Colors (Vibrant Tech Indigo & Cyan Palette)
 val IndigoPrimaryLight = Color(0xFF4F46E5)
 val IndigoOnPrimaryLight = Color(0xFFFFFFFF)
 val IndigoContainerLight = Color(0xFFE0E7FF)

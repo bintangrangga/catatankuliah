@@ -1,4 +1,4 @@
-package com.example.catatankuliah.data.ui
+package com.example.catatankuliah.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -7,6 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -42,7 +44,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.catatankuliah.data.Catatan
-import com.example.catatankuliah.data.ui.theme.CatatankuliahdataTheme
+import com.example.catatankuliah.ui.theme.CatatankuliahdataTheme
 
 /**
  * CatatanScreen adalah Composable tingkat layar untuk DevPlan Target & Project Tracker.
@@ -55,7 +57,7 @@ fun CatatanScreen(viewModel: CatatanViewModel = viewModel()) {
 }
 
 /**
- * CatatanContent menampilkan UI utama dengan tata letak modern, warna menarik,
+ * CatatanContent menampilkan UI utama dengan 4 form input, warna menarik,
  * serta mendukung feed target & project interaktif.
  */
 @Composable
@@ -74,7 +76,7 @@ fun CatatanContent(
         // Header Banner Modern
         HeaderBanner(totalFeed = state.daftar.size)
 
-        // Card Form Input Target Project
+        // Form Card dengan 4 Input Fields
         FormCard(state = state, onEvent = onEvent)
 
         // Pesan Status / Feedback Alert
@@ -116,7 +118,7 @@ fun CatatanContent(
             }
         }
 
-        // Daftar Feed Target & Project
+        // Daftar Feed Target & Project (4 Feed)
         DaftarCatatan(state = state, onEvent = onEvent)
     }
 }
@@ -204,7 +206,7 @@ private fun HeaderBanner(totalFeed: Int) {
 }
 
 /**
- * Component Card Input Form untuk Tambah Target Project Baru
+ * Component Card Form Input dengan 4 Field (Judul, Kategori, Tenggat, Deskripsi)
  */
 @Composable
 private fun FormCard(
@@ -226,17 +228,18 @@ private fun FormCard(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "Tambah Target / Project Baru",
+                text = "Tambah Target / Project Baru (4 Form Input)",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
             )
 
+            // Input 1: Judul Target / Project
             OutlinedTextField(
                 value = state.judulInput,
                 onValueChange = { onEvent(CatatanEvent.JudulBerubah(it)) },
-                label = { Text("Judul Target / Project") },
-                placeholder = { Text("Contoh: 🚀 App Android Compose") },
+                label = { Text("1. Judul Target / Project") },
+                placeholder = { Text("Contoh: 🚀 App Mobile Compose") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp),
@@ -246,10 +249,41 @@ private fun FormCard(
                 )
             )
 
+            // Input 2: Kategori / Skill Tech
+            OutlinedTextField(
+                value = state.kategoriInput,
+                onValueChange = { onEvent(CatatanEvent.KategoriBerubah(it)) },
+                label = { Text("2. Kategori / Skill Tech") },
+                placeholder = { Text("Contoh: Mobile Dev / Backend / UI UX") },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
+                )
+            )
+
+            // Input 3: Tenggat Waktu / Prioritas
+            OutlinedTextField(
+                value = state.tenggatInput,
+                onValueChange = { onEvent(CatatanEvent.TenggatBerubah(it)) },
+                label = { Text("3. Tenggat Waktu / Prioritas") },
+                placeholder = { Text("Contoh: High Priority • Minggu 14") },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
+                )
+            )
+
+            // Input 4: Deskripsi / Detail Milestone
             OutlinedTextField(
                 value = state.isiInput,
                 onValueChange = { onEvent(CatatanEvent.IsiBerubah(it)) },
-                label = { Text("Deskripsi / Milestone Detail") },
+                label = { Text("4. Deskripsi / Detail Milestone") },
                 placeholder = { Text("Contoh: Integrasi REST API, StateFlow & Material 3 Theme") },
                 modifier = Modifier.fillMaxWidth(),
                 minLines = 2,
@@ -374,8 +408,9 @@ private fun DaftarCatatan(
 }
 
 /**
- * Item Card Feed untuk setiap Target Project dengan Badge Nomor & Styling Menarik
+ * Item Card Feed untuk setiap Target Project dengan Badge 4 Atribut & Styling Menarik
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CardItemCatatan(
     catatan: Catatan,
@@ -394,7 +429,7 @@ private fun CardItemCatatan(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -444,6 +479,38 @@ private fun CardItemCatatan(
                 }
             }
 
+            // Chips Kategori & Tenggat Waktu
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = "🏷️ ${catatan.kategori}",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer
+                ) {
+                    Text(
+                        text = "⏱️ ${catatan.tenggat}",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+
             if (catatan.isi.isNotBlank()) {
                 Surface(
                     shape = RoundedCornerShape(10.dp),
@@ -463,9 +530,9 @@ private fun CardItemCatatan(
 }
 
 /**
- * Preview: Status Normal menampilkan 4 Feed Target Project Awal
+ * Preview: Status Normal menampilkan 4 Feed Target Project Awal dengan 4 Field
  */
-@Preview(showBackground = true, name = "Normal State (4 Feed)")
+@Preview(showBackground = true, name = "Normal State (4 Feed & 4 Field)")
 @Composable
 private fun CatatanContentPreview() {
     CatatankuliahdataTheme {
@@ -476,21 +543,29 @@ private fun CatatanContentPreview() {
                     Catatan(
                         id = 1,
                         judul = "🚀 Project Mobile App Jetpack Compose",
+                        kategori = "Mobile Dev",
+                        tenggat = "High Priority • Minggu 14",
                         isi = "Implementasi UI MVI Pattern, StateFlow, dan Custom Material 3 Theme untuk Aplikasi Android."
                     ),
                     Catatan(
                         id = 2,
                         judul = "💻 System Backend Microservices API",
+                        kategori = "Backend Dev",
+                        tenggat = "Medium Priority • Minggu 15",
                         isi = "Membangun RESTful API dengan Ktor, JWT Authentication, dan PostgreSQL Database."
                     ),
                     Catatan(
                         id = 3,
                         judul = "🎨 Desain UI/UX Dashboard Analytics",
+                        kategori = "UI/UX Design",
+                        tenggat = "Normal Priority • Minggu 13",
                         isi = "Membuat Design System, High-Fidelity Prototype di Figma, dan Design Tokens untuk Web & Mobile."
                     ),
                     Catatan(
                         id = 4,
                         judul = "🧠 Riset AI & Machine Learning Model",
+                        kategori = "Artificial Intelligence",
+                        tenggat = "High Priority • Minggu 16",
                         isi = "Eksplorasi Fine-Tuning LLM & Computer Vision untuk deteksi dan klasifikasi objek otomatis."
                     )
                 )

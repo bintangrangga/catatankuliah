@@ -1,4 +1,4 @@
-package com.example.catatankuliah.data.ui.theme
+package com.example.catatankuliah.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -45,7 +45,6 @@ private val LightColorScheme = lightColorScheme(
 @Composable
 fun CatatankuliahdataTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Set default dynamicColor to false so custom modern theme palette is applied consistently
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

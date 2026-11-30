@@ -10,28 +10,24 @@ import kotlinx.coroutines.flow.asStateFlow
  * Menyimpan data in-memory dan menyediakan 4 feed awal bertema Target Project Tech & Skill Belajar.
  */
 class CatatanRepository {
-    // Penyimpanan internal daftar target/project
     private val data = mutableListOf<Catatan>()
-
-    // Penghitung ID otomatis
     private var idBerikutnya = 1
 
-    // StateFlow internal untuk perubahan data
     private val _catatan = MutableStateFlow<List<Catatan>>(emptyList())
-
-    // StateFlow publik
     val catatan: StateFlow<List<Catatan>> = _catatan.asStateFlow()
 
     /**
      * Memuat data awal dengan 4 feed target project yang menarik & terstruktur.
      */
     suspend fun muatAwal() {
-        delay(600) // Simulasi jeda I/O
+        delay(600)
         if (data.isEmpty()) {
             data.add(
                 Catatan(
                     id = idBerikutnya++,
                     judul = "🚀 Project Mobile App Jetpack Compose",
+                    kategori = "Mobile Dev",
+                    tenggat = "High Priority • Minggu 14",
                     isi = "Implementasi UI MVI Pattern, StateFlow, dan Custom Material 3 Theme untuk Aplikasi Android."
                 )
             )
@@ -39,6 +35,8 @@ class CatatanRepository {
                 Catatan(
                     id = idBerikutnya++,
                     judul = "💻 System Backend Microservices API",
+                    kategori = "Backend Dev",
+                    tenggat = "Medium Priority • Minggu 15",
                     isi = "Membangun RESTful API dengan Ktor, JWT Authentication, dan PostgreSQL Database."
                 )
             )
@@ -46,6 +44,8 @@ class CatatanRepository {
                 Catatan(
                     id = idBerikutnya++,
                     judul = "🎨 Desain UI/UX Dashboard Analytics",
+                    kategori = "UI/UX Design",
+                    tenggat = "Normal Priority • Minggu 13",
                     isi = "Membuat Design System, High-Fidelity Prototype di Figma, dan Design Tokens untuk Web & Mobile."
                 )
             )
@@ -53,6 +53,8 @@ class CatatanRepository {
                 Catatan(
                     id = idBerikutnya++,
                     judul = "🧠 Riset AI & Machine Learning Model",
+                    kategori = "Artificial Intelligence",
+                    tenggat = "High Priority • Minggu 16",
                     isi = "Eksplorasi Fine-Tuning LLM & Computer Vision untuk deteksi dan klasifikasi objek otomatis."
                 )
             )
@@ -61,11 +63,21 @@ class CatatanRepository {
     }
 
     /**
-     * Menambahkan target project baru ke dalam repositori.
+     * Menambahkan target project baru dengan 4 field lengkap.
      */
-    suspend fun tambah(judul: String, isi: String) {
+    suspend fun tambah(judul: String, kategori: String, tenggat: String, isi: String) {
         delay(300)
-        data.add(Catatan(id = idBerikutnya++, judul = judul, isi = isi))
+        val katClean = if (kategori.isBlank()) "Umum" else kategori.trim()
+        val tengClean = if (tenggat.isBlank()) "Normal" else tenggat.trim()
+        data.add(
+            Catatan(
+                id = idBerikutnya++,
+                judul = judul.trim(),
+                kategori = katClean,
+                tenggat = tengClean,
+                isi = isi.trim()
+            )
+        )
         _catatan.value = data.toList()
     }
 

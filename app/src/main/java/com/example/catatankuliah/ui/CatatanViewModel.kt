@@ -1,4 +1,4 @@
-package com.example.catatankuliah.data.ui
+package com.example.catatankuliah.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 
 /**
  * CatatanViewModel bertindak sebagai pengelola logika bisnis dan state layar.
- * Menggunakan [CatatanRepository] untuk mengelola feed data Target Project & Skill Belajar.
+ * Mengelola 4 input field form serta memetakan ke [CatatanRepository].
  */
 class CatatanViewModel : ViewModel() {
     private val repository = CatatanRepository()
@@ -34,6 +34,10 @@ class CatatanViewModel : ViewModel() {
         when (event) {
             is CatatanEvent.JudulBerubah ->
                 _uiState.update { it.copy(judulInput = event.nilai, pesan = null) }
+            is CatatanEvent.KategoriBerubah ->
+                _uiState.update { it.copy(kategoriInput = event.nilai, pesan = null) }
+            is CatatanEvent.TenggatBerubah ->
+                _uiState.update { it.copy(tenggatInput = event.nilai, pesan = null) }
             is CatatanEvent.IsiBerubah ->
                 _uiState.update { it.copy(isiInput = event.nilai, pesan = null) }
             CatatanEvent.Simpan -> simpan()
@@ -47,13 +51,22 @@ class CatatanViewModel : ViewModel() {
             _uiState.update { it.copy(pesan = "Judul target project tidak boleh kosong") }
             return
         }
-        val judul = sekarang.judulInput.trim()
-        val isi = sekarang.isiInput.trim()
 
         viewModelScope.launch {
-            repository.tambah(judul, isi)
+            repository.tambah(
+                judul = sekarang.judulInput,
+                kategori = sekarang.kategoriInput,
+                tenggat = sekarang.tenggatInput,
+                isi = sekarang.isiInput
+            )
             _uiState.update {
-                it.copy(judulInput = "", isiInput = "", pesan = "✨ Target project berhasil disimpan!")
+                it.copy(
+                    judulInput = "",
+                    kategoriInput = "",
+                    tenggatInput = "",
+                    isiInput = "",
+                    pesan = "✨ Target project berhasil disimpan!"
+                )
             }
         }
     }

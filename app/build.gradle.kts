@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.catatankuliah.data"
+    namespace = "com.example.catatankuliah"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.catatankuliah.data"
+        applicationId = "com.example.catatankuliah"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
